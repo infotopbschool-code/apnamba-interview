@@ -1,1 +1,79 @@
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFKqU7FT5U446m3k7-UobfFswTwW-hJwWpkeQacB1FcbepCJ5bAyG8_RoWIGdYCuIoMA/exec';
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ApnaMBA Interview Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      padding: 30px 15px;
+      color: #222;
+    }
+    .panel {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+    #status { color: #555; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2>ApnaMBA – Candidate Interview</h2>
+    <p id="status">Connecting to interview database...</p>
+    <div id="details" hidden>
+      <h3 id="welcome"></h3>
+      <p id="position"></p>
+      <p>Interview questions are available.</p>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFKqU7FT5U446m3k7-UobfFswTwW-hJwWpkeQacB1FcbepCJ5bAyG8_RoWIGdYCuIoMA/exec';
+
+    const token = new URLSearchParams(window.location.search).get('token');
+    const statusBox = document.getElementById('status');
+
+    function handleInterviewResponse(data) {
+      if (!data || !data.valid) {
+        statusBox.textContent =
+          data && data.message ? data.message : 'Interview verification failed.';
+        return;
+      }
+
+      statusBox.textContent = 'Database connection successful!';
+
+      document.getElementById('welcome').textContent =
+        'Welcome, ' + data.name;
+
+      document.getElementById('position').textContent =
+        'Position: ' + data.position;
+
+      document.getElementById('details').hidden = false;
+    }
+
+    if (!token) {
+      statusBox.textContent = 'No interview token found in this link.';
+    } else {
+      const script = document.createElement('script');
+
+      script.src = SCRIPT_URL +
+        '?api=interview&token=' +
+        encodeURIComponent(token) +
+        '&callback=handleInterviewResponse';
+
+      script.onerror = function() {
+        statusBox.textContent =
+          'Unable to connect to the interview database.';
+      };
+
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>
