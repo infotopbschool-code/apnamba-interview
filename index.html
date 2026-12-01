@@ -1,79 +1,811 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ApnaMBA Interview Portal</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f5f9;
-      padding: 30px 15px;
-      color: #222;
-    }
-    .panel {
-      max-width: 600px;
-      margin: 40px auto;
-      background: white;
-      padding: 25px;
-      border-radius: 12px;
-    }
-    #status { color: #555; overflow-wrap: anywhere; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApnaMBA | Video Interview</title>
+<style>
+:root {
+  --navy:#101d36;
+  --navy2:#1b3154;
+  --gold:#d9ad58;
+  --gold-light:#f5e5bd;
+  --ink:#202c40;
+  --muted:#718096;
+  --bg:#f3f5f9;
+  --white:#fff;
+  --green:#16865b;
+  --red:#bd4545;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+}
+button {font:inherit}
+.topbar {
+  background:var(--navy);
+  color:white;
+  padding:19px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:3px solid var(--gold);
+}
+.brand {
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.brand span {color:var(--gold)}
+.top-label {
+  font-size:12px;
+  letter-spacing:2px;
+  color:#d9dfeb;
+  text-transform:uppercase;
+}
+.hero {
+  background:linear-gradient(115deg,#101d36,#203c65);
+  color:white;
+  padding:48px 20px 72px;
+  text-align:center;
+}
+.hero .eyebrow {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,44px);
+  margin:14px 0 10px;
+  line-height:1.15;
+}
+.hero p {
+  color:#d5deec;
+  max-width:600px;
+  margin:0 auto;
+  line-height:1.7;
+  font-size:15px;
+}
+.container {
+  max-width:900px;
+  margin:-38px auto 50px;
+  padding:0 16px;
+  position:relative;
+}
+.card {
+  background:white;
+  border-radius:16px;
+  padding:28px;
+  box-shadow:0 12px 35px rgba(22,38,65,.09);
+  margin-bottom:20px;
+}
+.candidate-card {
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+.avatar {
+  width:58px;height:58px;
+  border-radius:16px;
+  display:grid;place-items:center;
+  background:var(--gold-light);
+  color:#70501c;
+  font-size:23px;
+  font-weight:800;
+  flex-shrink:0;
+}
+.candidate-card h2 {
+  margin:0 0 5px;
+  font-size:20px;
+}
+.candidate-card p {
+  margin:0;color:var(--muted);font-size:14px;
+}
+.status {
+  margin:0 0 20px;
+  padding:13px 16px;
+  border-radius:9px;
+  background:#eef2f7;
+  color:#42516a;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.status.success {background:#e9f7f0;color:#16734e}
+.status.error {background:#fff0ef;color:#a83232}
+.section-title {
+  font-size:20px;
+  margin:0 0 8px;
+  color:var(--navy);
+}
+.subtext {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.65;
+  margin:0;
+}
+.divider {height:1px;background:#edf0f4;margin:23px 0}
+#consentArea {margin-top:23px}
+.instructions {
+  background:#f7f8fb;
+  padding:18px 20px;
+  border-radius:10px;
+  margin:18px 0;
+}
+.instructions ul {
+  padding-left:20px;
+  margin:10px 0 0;
+  color:#5e6c80;
+  font-size:14px;
+  line-height:1.9;
+}
+.consent {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:14px;
+  line-height:1.6;
+  margin:20px 0;
+}
+.consent input {margin-top:4px;accent-color:#193c69}
+.btn {
+  border:0;
+  border-radius:8px;
+  padding:13px 20px;
+  cursor:pointer;
+  font-weight:700;
+  transition:.2s;
+}
+.btn:disabled {opacity:.45;cursor:not-allowed}
+.btn-primary {
+  background:var(--navy2);
+  color:white;
+}
+.btn-primary:hover:not(:disabled) {background:#294b78}
+.btn-gold {
+  background:var(--gold);
+  color:#17243a;
+}
+.btn-gold:hover:not(:disabled) {background:#e7c47e}
+.btn-secondary {
+  background:#e9edf3;
+  color:#34445d;
+}
+.btn-danger {background:#b74343;color:white}
+.btn-full {width:100%}
+#interviewArea {margin-top:5px}
+.progress-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+.progress-head strong {color:var(--navy);font-size:14px}
+.progress-head span {font-size:13px;color:var(--muted)}
+.steps {
+  display:flex;
+  gap:8px;
+  margin-bottom:25px;
+}
+.step {
+  height:6px;
+  flex:1;
+  border-radius:10px;
+  background:#e7ebf1;
+}
+.step.active {background:var(--gold)}
+.step.done {background:var(--green)}
+.question-box {
+  padding:21px;
+  border:1px solid #e8edf3;
+  border-left:4px solid var(--gold);
+  background:#fbfcfe;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+.question-label {
+  font-size:11px;
+  color:#9a7739;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+.question {
+  font-size:19px;
+  line-height:1.55;
+  font-weight:650;
+  color:var(--navy);
+  margin-top:9px;
+}
+.video-wrap {
+  background:#101827;
+  border-radius:13px;
+  padding:10px;
+  overflow:hidden;
+}
+video {
+  display:block;
+  width:100%;
+  max-height:420px;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  background:#080d16;
+  border-radius:8px;
+}
+.camera-note {
+  color:var(--muted);
+  font-size:13px;
+  margin:13px 0 18px;
+  text-align:center;
+}
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.controls .btn {flex:1;min-width:140px}
+.record-indicator {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--red);
+  font-size:13px;
+  font-weight:700;
+}
+.record-dot {
+  width:9px;height:9px;border-radius:50%;
+  background:#d33;
+  display:inline-block;
+  animation:pulse 1s infinite;
+}
+@keyframes pulse {
+  50% {opacity:.3}
+}
+.completion {
+  text-align:center;
+  padding:35px 15px;
+}
+.checkmark {
+  width:75px;height:75px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:#e5f6ed;
+  color:var(--green);
+  font-size:38px;
+  margin:0 auto 20px;
+}
+.completion h2 {color:var(--navy);font-size:27px}
+.completion p {
+  color:var(--muted);
+  line-height:1.7;
+  max-width:500px;
+  margin:10px auto;
+}
+.footer {
+  text-align:center;
+  padding:22px 10px 30px;
+  color:#8a95a5;
+  font-size:12px;
+}
+.footer strong {color:var(--navy)}
+.hidden {display:none!important}
+@media(max-width:600px) {
+  .topbar {padding:16px 20px}
+  .brand {font-size:22px}
+  .top-label {font-size:10px;letter-spacing:1px}
+  .hero {padding:37px 18px 65px}
+  .card {padding:20px;border-radius:13px}
+  .candidate-card {align-items:flex-start}
+  .avatar {width:49px;height:49px}
+  .question {font-size:17px}
+  .controls {flex-direction:column}
+  .controls .btn {width:100%}
+}
+</style>
 </head>
 <body>
-  <div class="panel">
-    <h2>ApnaMBA – Candidate Interview</h2>
-    <p id="status">Connecting to interview database...</p>
-    <div id="details" hidden>
-      <h3 id="welcome"></h3>
-      <p id="position"></p>
-      <p>Interview questions are available.</p>
+
+<header class="topbar">
+  <div class="brand">Apna<span>MBA</span></div>
+  <div class="top-label">Career Opportunities</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Your Next Career Step</div>
+  <h1>Welcome to Your Interview</h1>
+  <p>Showcase your skills, share your experience and let us know what makes you the right fit for ApnaMBA.</p>
+</section>
+
+<main class="container">
+
+  <div id="status" class="status">Verifying your interview invitation...</div>
+
+  <section id="welcome" class="hidden">
+
+    <div class="card">
+      <div class="candidate-card">
+        <div class="avatar" id="avatar">A</div>
+        <div>
+          <h2 id="candidateName">Candidate</h2>
+          <p id="candidatePosition">Interview Candidate</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3 class="section-title">A little about this interview</h3>
+      <p class="subtext">
+        This is your opportunity to introduce yourself and demonstrate
+        your professional strengths. Please complete all five questions
+        by recording and submitting your answers individually.
+      </p>
+
+      <div id="consentArea">
+        <div class="instructions">
+          <strong style="color:#263954">Before you begin</strong>
+          <ul>
+            <li>Choose a quiet place with good lighting.</li>
+            <li>Use a stable internet connection.</li>
+            <li>Allow camera and microphone access.</li>
+            <li>Speak clearly and answer each question thoughtfully.</li>
+            <li>Review and submit each recording before proceeding.</li>
+          </ul>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span>I agree to participate in this recorded video interview and understand that my responses will be shared with the ApnaMBA interview team.</span>
+        </label>
+
+        <button class="btn btn-primary btn-full" id="enableCamera" disabled>
+          Continue to Camera & Microphone →
+        </button>
+      </div>
     </div>
-  </div>
 
-  <script>
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFKqU7FT5U446m3k7-UobfFswTwW-hJwWpkeQacB1FcbepCJ5bAyG8_RoWIGdYCuIoMA/exec';
+    <section id="interviewArea" class="card hidden">
+      <div class="progress-head">
+        <strong>Your Interview</strong>
+        <span id="progress">Question 1 of 5</span>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step active"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+      </div>
 
-    const token = new URLSearchParams(window.location.search).get('token');
-    const statusBox = document.getElementById('status');
+      <div class="question-box">
+        <div class="question-label">Your question</div>
+        <div class="question" id="questionText"></div>
+      </div>
 
-    function handleInterviewResponse(data) {
-      if (!data || !data.valid) {
-        statusBox.textContent =
-          data && data.message ? data.message : 'Interview verification failed.';
+      <div class="video-wrap">
+        <video id="preview" autoplay muted playsinline></video>
+      </div>
+      <p class="camera-note" id="recordingMessage">
+        Your camera is ready. Click Start Recording when you are prepared.
+      </p>
+
+      <div class="controls" id="recordControls">
+        <button class="btn btn-primary" id="startRecord">● Start Recording</button>
+        <button class="btn btn-danger" id="stopRecord" disabled>Stop Recording</button>
+        <button class="btn btn-gold" id="submitAnswer" disabled>Submit Answer →</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="completedArea" class="card hidden">
+    <div class="completion">
+      <div class="checkmark">✓</div>
+      <h2>Interview Completed!</h2>
+      <p>Thank you for taking the time to interview with ApnaMBA. Your responses have been submitted successfully.</p>
+      <p>Our team will review your interview and get in touch with you regarding the next steps.</p>
+      <strong style="color:#173b70">Wishing you all the best!</strong>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <strong>ApnaMBA</strong> · Empowering Your Career Journey
+</footer>
+
+<iframe name="uploadFrame" id="uploadFrame" class="hidden"></iframe>
+
+<script>
+const SCRIPT_URL =
+'https://script.google.com/macros/s/AKfycbzFKqU7FT5U446m3k7-UobfFswTwW-hJwWpkeQacB1FcbepCJ5bAyG8_RoWIGdYCuIoMA/exec';
+
+const token = new URLSearchParams(location.search).get('token');
+
+const statusBox = document.getElementById('status');
+const welcome = document.getElementById('welcome');
+const consent = document.getElementById('consent');
+const enableCamera = document.getElementById('enableCamera');
+const interviewArea = document.getElementById('interviewArea');
+const preview = document.getElementById('preview');
+const questionText = document.getElementById('questionText');
+const progress = document.getElementById('progress');
+const recordingMessage = document.getElementById('recordingMessage');
+
+let questions = [];
+let currentQuestion = 0;
+let cameraStream = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+let recordedBlob = null;
+let previewUrl = null;
+let isRecording = false;
+
+const MAX_DATA_LENGTH = 7 * 1024 * 1024;
+
+function showStatus(message,type) {
+  statusBox.textContent = message;
+  statusBox.className = 'status ' + (type || '');
+  statusBox.classList.remove('hidden');
+}
+
+function apiGet(params) {
+  return new Promise((resolve,reject) => {
+    const callbackName = 'apnaCallback_' + Date.now() +
+      '_' + Math.floor(Math.random()*10000);
+    const script = document.createElement('script');
+    const query = new URLSearchParams({
+      ...params,
+      token:token,
+      callback:callbackName
+    });
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('The server did not respond. Please try again.'));
+    },12000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    }
+
+    window[callbackName] = data => {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Unable to connect to the interview server.'));
+    };
+
+    script.src = SCRIPT_URL + '?' + query.toString();
+    document.body.appendChild(script);
+  });
+}
+
+async function verifyInterview() {
+  if (!token) {
+    showStatus('No interview token found in this link. Please check your invitation.','error');
+    return;
+  }
+
+  try {
+    const data = await apiGet({api:'interview'});
+
+    if (!data || !data.valid) {
+      showStatus(data && data.message ? data.message :
+        'This interview link is invalid or expired.','error');
+      return;
+    }
+
+    questions = data.questions || [];
+
+    if (questions.length !== 5) {
+      showStatus('Interview questions could not be loaded correctly.','error');
+      return;
+    }
+
+    document.getElementById('candidateName').textContent =
+      data.name;
+    document.getElementById('candidatePosition').textContent =
+      'Position: ' + data.position;
+    document.getElementById('avatar').textContent =
+      (data.name || 'A').trim().charAt(0).toUpperCase();
+
+    welcome.classList.remove('hidden');
+    showStatus('Your interview invitation has been verified successfully.','success');
+
+  } catch(error) {
+    showStatus(error.message,'error');
+  }
+}
+
+consent.addEventListener('change',() => {
+  enableCamera.disabled = !consent.checked;
+});
+
+enableCamera.addEventListener('click',async () => {
+  enableCamera.disabled = true;
+  recordingMessage.textContent = 'Requesting camera and microphone access...';
+
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video:true,
+      audio:true
+    });
+
+    preview.srcObject = cameraStream;
+    preview.muted = true;
+    await preview.play();
+
+    document.getElementById('consentArea').classList.add('hidden');
+    interviewArea.classList.remove('hidden');
+    loadQuestion();
+
+  } catch(error) {
+    enableCamera.disabled = false;
+    recordingMessage.textContent =
+      'Camera or microphone access failed. Please allow permissions in your browser and try again.';
+    alert('Please allow camera and microphone access in your browser settings.');
+  }
+});
+
+function updateSteps() {
+  document.querySelectorAll('.step').forEach((step,index) => {
+    step.className = 'step';
+    if (index < currentQuestion) step.classList.add('done');
+    else if (index === currentQuestion) step.classList.add('active');
+  });
+}
+
+function loadQuestion() {
+  recordedBlob = null;
+  recordedChunks = [];
+
+  if (previewUrl) {
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  preview.srcObject = cameraStream;
+  preview.src = '';
+  preview.muted = true;
+  preview.controls = false;
+
+  progress.textContent =
+    'Question ' + (currentQuestion+1) + ' of ' + questions.length;
+  questionText.textContent = questions[currentQuestion];
+
+  updateSteps();
+
+  recordingMessage.textContent =
+    'Your camera is ready. Click Start Recording when you are prepared.';
+
+  document.getElementById('startRecord').disabled = false;
+  document.getElementById('stopRecord').disabled = true;
+  document.getElementById('submitAnswer').disabled = true;
+}
+
+document.getElementById('startRecord').addEventListener('click',() => {
+  if (!cameraStream || isRecording) return;
+
+  recordedChunks = [];
+
+  try {
+    let options = {};
+
+    if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')) {
+      options.mimeType = 'video/webm;codecs=vp8,opus';
+    } else if (MediaRecorder.isTypeSupported('video/webm')) {
+      options.mimeType = 'video/webm';
+    }
+
+    mediaRecorder = new MediaRecorder(cameraStream,options);
+
+    mediaRecorder.ondataavailable = event => {
+      if (event.data && event.data.size > 0) {
+        recordedChunks.push(event.data);
+      }
+    };
+
+    mediaRecorder.onstop = () => {
+      recordedBlob = new Blob(recordedChunks,{
+        type:mediaRecorder.mimeType || 'video/webm'
+      });
+
+      if (!recordedBlob.size) {
+        recordingMessage.textContent = 'No video was recorded. Please try again.';
         return;
       }
 
-      statusBox.textContent = 'Database connection successful!';
+      if (recordedBlob.size > 5*1024*1024) {
+        recordedBlob = null;
+        recordingMessage.textContent =
+          'Recording is too large. Please record a shorter answer.';
+        document.getElementById('startRecord').disabled = false;
+        return;
+      }
 
-      document.getElementById('welcome').textContent =
-        'Welcome, ' + data.name;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(recordedBlob);
 
-      document.getElementById('position').textContent =
-        'Position: ' + data.position;
+      preview.srcObject = null;
+      preview.src = previewUrl;
+      preview.muted = false;
+      preview.controls = true;
 
-      document.getElementById('details').hidden = false;
+      recordingMessage.textContent =
+        'Your recording is ready. Review it and submit your answer.';
+
+      document.getElementById('startRecord').disabled = false;
+      document.getElementById('submitAnswer').disabled = false;
+    };
+
+    mediaRecorder.start();
+    isRecording = true;
+
+    document.getElementById('startRecord').disabled = true;
+    document.getElementById('stopRecord').disabled = false;
+    document.getElementById('submitAnswer').disabled = true;
+
+    recordingMessage.innerHTML =
+      '<span class="record-indicator"><span class="record-dot"></span> Recording in progress...</span>';
+
+  } catch(error) {
+    recordingMessage.textContent = 'Unable to start recording. Please try again.';
+  }
+});
+
+document.getElementById('stopRecord').addEventListener('click',() => {
+  if (mediaRecorder && isRecording) {
+    mediaRecorder.stop();
+    isRecording = false;
+    document.getElementById('stopRecord').disabled = true;
+    recordingMessage.textContent = 'Preparing your recording...';
+  }
+});
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Could not read the video recording.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function postToAppsScript(fields) {
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = SCRIPT_URL;
+  form.target = 'uploadFrame';
+  form.enctype = 'application/x-www-form-urlencoded';
+  form.style.display = 'none';
+
+  Object.entries(fields).forEach(([key,value]) => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = value;
+    form.appendChild(input);
+  });
+
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(() => form.remove(),30000);
+}
+
+async function waitForAnswer(questionNo) {
+  for (let attempt=0;attempt<30;attempt++) {
+    await new Promise(resolve => setTimeout(resolve,1500));
+
+    const result = await apiGet({
+      api:'answerStatus',
+      questionNo:String(questionNo)
+    });
+
+    if (result && result.valid===false) {
+      throw new Error(result.message || 'Unable to verify the saved answer.');
     }
 
-    if (!token) {
-      statusBox.textContent = 'No interview token found in this link.';
+    if (result && result.success) return true;
+  }
+
+  throw new Error('Upload confirmation timed out. Please contact the interview team before retrying.');
+}
+
+document.getElementById('submitAnswer').addEventListener('click',async () => {
+  if (!recordedBlob || isRecording) return;
+
+  const submitButton = document.getElementById('submitAnswer');
+  submitButton.disabled = true;
+  document.getElementById('startRecord').disabled = true;
+
+  try {
+    recordingMessage.textContent = 'Preparing your video for upload...';
+
+    const dataUrl = await blobToDataUrl(recordedBlob);
+
+    if (dataUrl.length > MAX_DATA_LENGTH) {
+      throw new Error('The recording is too large. Please record a shorter answer.');
+    }
+
+    recordingMessage.textContent = 'Uploading your answer. Please wait...';
+
+    const questionNo = currentQuestion+1;
+
+    postToAppsScript({
+      action:'saveAnswer',
+      token:token,
+      questionNo:String(questionNo),
+      question:questions[currentQuestion],
+      dataUrl:dataUrl
+    });
+
+    await waitForAnswer(questionNo);
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+      loadQuestion();
     } else {
-      const script = document.createElement('script');
-
-      script.src = SCRIPT_URL +
-        '?api=interview&token=' +
-        encodeURIComponent(token) +
-        '&callback=handleInterviewResponse';
-
-      script.onerror = function() {
-        statusBox.textContent =
-          'Unable to connect to the interview database.';
-      };
-
-      document.body.appendChild(script);
+      await submitFinalInterview();
     }
-  </script>
+
+  } catch(error) {
+    recordingMessage.textContent = error.message;
+    submitButton.disabled = false;
+    document.getElementById('startRecord').disabled = false;
+  }
+});
+
+async function submitFinalInterview() {
+  recordingMessage.textContent =
+    'All five answers are uploaded. Submitting your interview...';
+
+  postToAppsScript({
+    action:'finishInterview',
+    token:token
+  });
+
+  try {
+    for (let attempt=0;attempt<20;attempt++) {
+      await new Promise(resolve => setTimeout(resolve,1500));
+
+      const result = await apiGet({api:'finishStatus'});
+
+      if (result && result.success) {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach(track => track.stop());
+        }
+
+        interviewArea.classList.add('hidden');
+        document.getElementById('completedArea').classList.remove('hidden');
+        showStatus('Your interview has been successfully submitted.','success');
+        return;
+      }
+
+      if (result && result.valid===false) {
+        throw new Error(result.message || 'Could not verify interview completion.');
+      }
+    }
+
+    throw new Error('Your answers were uploaded, but completion could not be confirmed. Please contact the interview team.');
+
+  } catch(error) {
+    recordingMessage.textContent = error.message;
+  }
+}
+
+verifyInterview();
+</script>
 </body>
 </html>
