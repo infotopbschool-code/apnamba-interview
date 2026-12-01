@@ -8,15 +8,15 @@
 <style>
 :root {
   --navy:#101d36;
-  --navy2:#1b3154;
-  --gold:#d9ad58;
-  --gold-light:#f5e5bd;
+  --navy2:#1b314;
+  --gold:#d9ad8;
+  --gold-light:#febd;
   --ink:#202c40;
   --muted:#718096;
-  --bg:#f3f5f9;
+  --bg:#f3ff9;
   --white:#fff;
-  --green:#16865b;
-  --red:#bd4545;
+  --green:#1686b;
+  --red:#bd44;
 }
 * {box-sizing:border-box}
 body {
@@ -29,16 +29,16 @@ button {font:inherit}
 .topbar {
   background:var(--navy);
   color:white;
-  padding:19px 5%;
+  padding:19px %;
   display:flex;
   align-items:center;
   justify-content:space-between;
   border-bottom:3px solid var(--gold);
 }
 .brand {
-  font-size:25px;
+  font-size:2px;
   font-weight:800;
-  letter-spacing:.5px;
+  letter-spacing:.px;
 }
 .brand span {color:var(--gold)}
 .top-label {
@@ -48,7 +48,7 @@ button {font:inherit}
   text-transform:uppercase;
 }
 .hero {
-  background:linear-gradient(115deg,#101d36,#203c65);
+  background:linear-gradient(11deg,#101d36,#203c6);
   color:white;
   padding:48px 20px 72px;
   text-align:center;
@@ -61,20 +61,20 @@ button {font:inherit}
   text-transform:uppercase;
 }
 .hero h1 {
-  font-size:clamp(30px,5vw,44px);
+  font-size:clamp(30px,vw,44px);
   margin:14px 0 10px;
-  line-height:1.15;
+  line-height:1.1;
 }
 .hero p {
-  color:#d5deec;
+  color:#ddeec;
   max-width:600px;
   margin:0 auto;
   line-height:1.7;
-  font-size:15px;
+  font-size:1px;
 }
 .container {
   max-width:900px;
-  margin:-38px auto 50px;
+  margin:-38px auto 0px;
   padding:0 16px;
   position:relative;
 }
@@ -82,7 +82,7 @@ button {font:inherit}
   background:white;
   border-radius:16px;
   padding:28px;
-  box-shadow:0 12px 35px rgba(22,38,65,.09);
+  box-shadow:0 12px 3px rgba(22,38,6,.09);
   margin-bottom:20px;
 }
 .candidate-card {
@@ -91,17 +91,17 @@ button {font:inherit}
   gap:17px;
 }
 .avatar {
-  width:58px;height:58px;
+  width:8px;height:8px;
   border-radius:16px;
   display:grid;place-items:center;
   background:var(--gold-light);
-  color:#70501c;
+  color:#7001c;
   font-size:23px;
   font-weight:800;
   flex-shrink:0;
 }
 .candidate-card h2 {
-  margin:0 0 5px;
+  margin:0 0 px;
   font-size:20px;
 }
 .candidate-card p {
@@ -112,9 +112,9 @@ button {font:inherit}
   padding:13px 16px;
   border-radius:9px;
   background:#eef2f7;
-  color:#42516a;
+  color:#4216a;
   font-size:14px;
-  line-height:1.5;
+  line-height:1.;
   overflow-wrap:anywhere;
 }
 .status.success {background:#e9f7f0;color:#16734e}
@@ -127,7 +127,7 @@ button {font:inherit}
 .subtext {
   color:var(--muted);
   font-size:14px;
-  line-height:1.65;
+  line-height:1.6;
   margin:0;
 }
 .divider {height:1px;background:#edf0f4;margin:23px 0}
@@ -141,7 +141,7 @@ button {font:inherit}
 .instructions ul {
   padding-left:20px;
   margin:10px 0 0;
-  color:#5e6c80;
+  color:#e6c80;
   font-size:14px;
   line-height:1.9;
 }
@@ -162,7 +162,7 @@ button {font:inherit}
   font-weight:700;
   transition:.2s;
 }
-.btn:disabled {opacity:.45;cursor:not-allowed}
+.btn:disabled {opacity:.4;cursor:not-allowed}
 .btn-primary {
   background:var(--navy2);
   color:white;
@@ -175,11 +175,11 @@ button {font:inherit}
 .btn-gold:hover:not(:disabled) {background:#e7c47e}
 .btn-secondary {
   background:#e9edf3;
-  color:#34445d;
+  color:#3444d;
 }
 .btn-danger {background:#b74343;color:white}
 .btn-full {width:100%}
-#interviewArea {margin-top:5px}
+#interviewArea {margin-top:px}
 .progress-head {
   display:flex;
   justify-content:space-between;
@@ -192,7 +192,7 @@ button {font:inherit}
 .steps {
   display:flex;
   gap:8px;
-  margin-bottom:25px;
+  margin-bottom:2px;
 }
 .step {
   height:6px;
@@ -214,13 +214,13 @@ button {font:inherit}
   font-size:11px;
   color:#9a7739;
   font-weight:800;
-  letter-spacing:1.5px;
+  letter-spacing:1.px;
   text-transform:uppercase;
 }
 .question {
   font-size:19px;
-  line-height:1.55;
-  font-weight:650;
+  line-height:1.;
+  font-weight:60;
   color:var(--navy);
   margin-top:9px;
 }
@@ -260,17 +260,17 @@ video {
   font-weight:700;
 }
 .record-dot {
-  width:9px;height:9px;border-radius:50%;
+  width:9px;height:9px;border-radius:0%;
   background:#d33;
   display:inline-block;
   animation:pulse 1s infinite;
 }
 @keyframes pulse {
-  50% {opacity:.3}
+  0% {opacity:.3}
 }
 .completion {
   text-align:center;
-  padding:35px 15px;
+  padding:3px 15px;
 }
 .checkmark {
   width:75px;height:75px;
@@ -446,7 +446,7 @@ let recordedBlob = null;
 let previewUrl = null;
 let isRecording = false;
 
-const MAX_DATA_LENGTH = 7 * 1024 * 1024;
+const MAX_DATA_LENGTH = 25 * 1024 * 1024;
 
 function showStatus(message,type) {
   statusBox.textContent = message;
@@ -778,7 +778,7 @@ async function submitFinalInterview() {
 
   try {
     for (let attempt=0;attempt<20;attempt++) {
-      await new Promise(resolve => setTimeout(resolve,1500));
+      await new Promise(resolve => setTimeout(resolve,100));
 
       const result = await apiGet({api:'finishStatus'});
 
